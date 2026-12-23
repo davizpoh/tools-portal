@@ -47,43 +47,63 @@
         </div>
       </form>
 
-      <section aria-labelledby="result-heading">
+      <section class="result" aria-labelledby="result-heading">
         <h2 id="result-heading">Your result</h2>
         <div role="status">
-          <p class="main-result" id="main-result"></p>
+          <p class="main-result" id="main-result" hidden>
+            <span class="result-count" id="result-count"></span>
+            <span id="result-unit"></span>
+          </p>
           <p id="result-note">Fill in all three numbers to see your result.</p>
         </div>
-        <dl id="result-details" hidden>
-          <dt>Your risk limit</dt>
-          <dd id="risk-limit"></dd>
-          <dt>Cost of one contract</dt>
-          <dd id="contract-cost"></dd>
-          <dt>Total money at risk</dt>
-          <dd id="total-risk"></dd>
-        </dl>
+        <div id="result-details" hidden>
+          <p class="amounts">
+            <span><span id="total-risk"></span> at risk</span>
+            <span><span id="risk-limit"></span> limit</span>
+          </p>
+          <div class="budget-bar" id="budget-bar" aria-hidden="true"></div>
+          <dl class="result-list">
+            <div>
+              <dt>Cost of one contract</dt>
+              <dd id="contract-cost"></dd>
+            </div>
+            <div>
+              <dt>Share of your account at risk</dt>
+              <dd id="account-share"></dd>
+            </div>
+          </dl>
+        </div>
       </section>
     </div>
 
     <h2>What the words mean</h2>
-    <dl>
-      <dt>Option</dt>
-      <dd>A deal that gives its buyer the right, but not the duty, to buy or sell a stock at a set price until a set date. A <strong>call</strong> is the right to buy; a <strong>put</strong> is the right to sell.</dd>
-      <dt>Premium</dt>
-      <dd>The price you pay for an option. If the option ends up worthless, you lose all of it, so this calculator counts the full premium as your possible loss.</dd>
-      <dt>Contract</dt>
-      <dd>The unit options are bought in. A standard US contract covers 100 shares, but the premium is quoted for one share. That's why a $0.80 premium costs $80 per contract.</dd>
+    <dl class="word-list">
+      <div>
+        <dt>Option</dt>
+        <dd>A deal that gives its buyer the right, but not the duty, to buy or sell a stock at a set price until a set date. A <strong>call</strong> is the right to buy; a <strong>put</strong> is the right to sell.</dd>
+      </div>
+      <div>
+        <dt>Premium</dt>
+        <dd>The price you pay for an option. If the option ends up worthless, you lose all of it, so this calculator counts the full premium as your possible loss.</dd>
+      </div>
+      <div>
+        <dt>Contract</dt>
+        <dd>The unit options are bought in. A standard US contract covers 100 shares, but the premium is quoted for one share. That's why a $0.80 premium costs $80 per contract.</dd>
+      </div>
     </dl>
 
-    <h2>How it's worked out</h2>
-    <ol>
-      <li>Risk limit = account size × the percentage you chose.</li>
-      <li>Cost of one contract = premium × 100 shares.</li>
-      <li>Contracts = risk limit ÷ cost of one contract, rounded down.</li>
-    </ol>
-    <p>Example: 2% of $10,000 is a $200 limit. At $80 per contract, that's 2 contracts, with $160 at risk.</p>
+    <section class="steps">
+      <h2>How it's worked out</h2>
+      <ol>
+        <li>Risk limit = account size × the percentage you chose.</li>
+        <li>Cost of one contract = premium × 100 shares.</li>
+        <li>Contracts = risk limit ÷ cost of one contract, rounded down.</li>
+      </ol>
+      <p>Example: 2% of $10,000 is a $200 limit. At $80 per contract, that's 2 contracts, with $160 at risk.</p>
+    </section>
 
     <h2>Good to know</h2>
-    <p>Broker fees aren't included, so your real cost may be slightly higher. This tool is educational and is not financial advice.</p>
+    <p class="fine-print">Broker fees aren't included, so your real cost may be slightly higher. This tool is educational and is not financial advice.</p>
   </main>
 </body>
 </html>

@@ -42,6 +42,19 @@
     return percent.toLocaleString("en-US", { maximumFractionDigits: 2 }) + "%";
   }
 
+  // Draws one block per contract, or a single block when there are too many to tell apart.
+  function drawBudgetBar(result) {
+    var bar = byId("budget-bar");
+    var blocks = result.contracts > 10 ? 1 : result.contracts;
+    bar.textContent = "";
+    for (var i = 0; i < blocks; i++) {
+      var block = document.createElement("span");
+      block.className = "budget-block";
+      block.style.width = (result.totalCents / blocks / result.limitCents) * 100 + "%";
+      bar.appendChild(block);
+    }
+  }
+
   function byId(id) {
     return document.getElementById(id);
   }
@@ -80,17 +93,19 @@
     var complete = values.every(function (value) {
       return value !== null;
     });
+    byId("main-result").hidden = !complete;
     byId("result-details").hidden = !complete;
 
     if (!complete) {
-      byId("main-result").textContent = "";
       byId("result-note").textContent = "Fill in all three numbers to see your result.";
       return;
     }
 
     var result = calculate(values[0], values[1], values[2]);
     var count = result.contracts.toLocaleString("en-US");
-    byId("main-result").textContent = count + (result.contracts === 1 ? " contract" : " contracts");
+    byId("result-count").textContent = count;
+    byId("result-count").classList.toggle("is-long", count.length > 5);
+    byId("result-unit").textContent = result.contracts === 1 ? "contract" : "contracts";
     byId("result-note").textContent =
       result.contracts === 0
         ? "One contract costs " + formatMoney(result.contractCents) +
@@ -99,9 +114,9 @@
         : "This is the most you can buy while staying within your limit.";
     byId("risk-limit").textContent = formatMoney(result.limitCents);
     byId("contract-cost").textContent = formatMoney(result.contractCents);
-    byId("total-risk").textContent =
-      formatMoney(result.totalCents) +
-      " (" + formatShareOfAccount(result.totalCents, values[0]) + " of your account)";
+    byId("total-risk").textContent = formatMoney(result.totalCents);
+    byId("account-share").textContent = formatShareOfAccount(result.totalCents, values[0]);
+    drawBudgetBar(result);
   }
 
   fields.forEach(function (field) {

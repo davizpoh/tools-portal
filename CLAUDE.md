@@ -14,7 +14,8 @@ Update this list as files are added.
 - `index.html`: the homepage, with one card per tool
 - `tools/<tool-name>/index.html`: each tool's own page
 - `tools/position-size/`: the position size calculator; its calculation is in `calculator.js`
-- `css/style.css`: styling shared by every page, including both themes' colours
+- `css/style.css`: styling shared by every page; both themes' colours are at the top
+- `fonts/`: the two fonts, Lexend and Atkinson Hyperlegible, with their licences
 - `js/theme.js`: the light/dark theme switch shared by every page
 
 ## Key Requirements
@@ -36,8 +37,9 @@ A web portal where beginners in stock options trading try out small web tools.
 
 ### Phase 1: portal + first tool
 
-- [x] **Done:** the portal, meaning the homepage, the light/dark theme switch, and opening and closing a tool. Styling is deliberately neutral until a visual design is chosen.
+- [x] **Done:** the portal, meaning the homepage, the light/dark theme switch, and opening and closing a tool.
 - [x] **Done:** the first tool, the **position size calculator**.
+- [x] **Done:** the visual design, "Study card": cobalt blue panels, yellow highlights and rounded corners. New pages reuse its colours and fonts from `css/style.css`.
 
 About the position size calculator:
 

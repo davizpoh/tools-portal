@@ -1,48 +1,130 @@
+/* Fonts, stored in this repository so pages don't rely on another website. */
+@font-face {
+  font-family: "Lexend";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/lexend-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lexend";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/lexend-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+}
+
 /* Colours for both themes live here. Light is the default. */
 :root {
   color-scheme: light;
   --background: #ffffff;
-  --surface: #f4f4f4;
-  --text: #1f1f1f;
-  --border: #767676;
-  --error: #b00020;
+  --surface: #edf1ff;
+  --text: #12183a;
+  --muted: #4b5378;
+  --border: #737ca8;
+  --accent: #2740c9;
+  --panel: #2740c9;
+  --on-panel: #ffffff;
+  --track: #1a2c94;
+  --highlight: #ffc93c;
+  --error: #b3203a;
+
+  --font-text: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-heading: "Lexend", system-ui, sans-serif;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #1b1b1b;
-  --surface: #2a2a2a;
-  --text: #eeeeee;
-  --border: #8c8c8c;
-  --error: #ff9c9c;
+  --background: #0e1230;
+  --surface: #1a2050;
+  --text: #eef0ff;
+  --muted: #b4bbe3;
+  --border: #7781b8;
+  --accent: #a9b8ff;
+  --panel: #2a3690;
+  --track: #151c57;
+  --error: #ffa3b1;
 }
 
 * {
   box-sizing: border-box;
 }
 
+/* Keeps hidden parts hidden even when another rule sets their layout. */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
   line-height: 1.5;
 }
 
 a {
-  color: inherit;
+  color: var(--accent);
+  text-underline-offset: 0.25em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--text);
-  outline-offset: 2px;
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+h1 {
+  margin: 1rem 0 0.75rem;
+  font-size: clamp(2rem, 4.6vw, 3.125rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 3.5rem 0 1.25rem;
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 0.5rem;
+}
+
+main > p {
+  max-width: 42em;
+}
+
+/* Page frame */
 .site-header,
 main {
-  max-width: 60rem;
+  max-width: 70rem;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+}
+
+main {
+  padding-top: 0;
+  padding-bottom: 3.5rem;
 }
 
 .site-header {
@@ -53,38 +135,67 @@ main {
   gap: 0.5rem 1rem;
 }
 
+.site-name,
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
 .site-name {
-  font-weight: bold;
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.site-name,
 .back-link {
-  display: inline-block;
-  padding: 0.625rem 0;
+  font-weight: 700;
 }
 
 .theme-toggle {
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
   color: var(--text);
   font: inherit;
+  font-size: 1rem;
   cursor: pointer;
 }
 
-h1,
-h2 {
-  line-height: 1.25;
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* Homepage */
+.hero {
+  margin-top: 1rem;
+  padding: clamp(1.75rem, 6vw, 4.5rem);
+  border-radius: 1.75rem;
+  background: var(--panel);
+  color: var(--on-panel);
+}
+
+.hero h1 {
+  max-width: 13em;
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.125rem, 5.4vw, 3.75rem);
+  text-wrap: balance;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 1.3125rem;
 }
 
 /* One column on phones; more columns appear as the screen gets wider. */
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -93,49 +204,99 @@ h2 {
 .tool-card {
   display: block;
   height: 100%;
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  padding: 1.75rem;
+  border: 2px solid transparent;
+  border-radius: 1.25rem;
   background: var(--surface);
+  color: inherit;
+  text-decoration: none;
 }
 
 .tool-card:hover {
-  border-color: var(--text);
+  border-color: var(--accent);
+}
+
+.tool-card-title {
+  display: block;
+  margin: 1.5rem 0 0.5rem;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Budget bar: one yellow block per contract, inside a track the size of the limit. */
+.budget-bar {
+  display: flex;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.budget-block {
+  flex: none;
+  background: var(--highlight);
+}
+
+.budget-block + .budget-block {
+  border-left: 3px solid var(--track);
+}
+
+.tool-card .budget-bar {
+  height: 1.75rem;
+}
+
+.tool-card .budget-block {
+  width: 40%;
 }
 
 /* Tool pages: inputs and results stack on phones, sit side by side when there's room. */
 .calculator {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 0 2rem;
+  align-items: start;
+  gap: 2rem 3rem;
+  margin-top: 2.25rem;
+}
+
+.calculator h2 {
+  margin-top: 0;
 }
 
 .field {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.375rem;
 }
 
-.field label,
-dt {
-  font-weight: bold;
+.field label {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 500;
 }
 
 .field p {
-  margin: 0.25rem 0;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 1rem;
 }
 
 .field input {
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  min-height: 3rem;
+  padding: 0.625rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
   background: var(--background);
   color: var(--text);
-  font: inherit;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
 }
 
 .field input[aria-invalid="true"] {
-  border-width: 2px;
   border-color: var(--error);
 }
 
@@ -143,17 +304,107 @@ dt {
   color: var(--error);
 }
 
+.result {
+  min-width: 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 1.75rem;
+  background: var(--panel);
+  color: var(--on-panel);
+}
+
 .main-result {
-  margin: 0;
-  font-size: 2rem;
-  font-weight: bold;
-}
-
-dd {
-  margin: 0 0 1rem;
-}
-
-.main-result,
-dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.875rem;
+  margin: 0 0 0.875rem;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+.result-count {
+  min-width: 0;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.result-count.is-long {
+  font-size: 2rem;
+}
+
+/* A label on the left and its amount on the right. */
+.amounts,
+.result-list div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.amounts {
+  margin: 1.75rem 0 0.5rem;
+}
+
+.amounts,
+.result-list dd {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.result-list {
+  margin: 1.25rem 0 0;
+}
+
+.result-list div {
+  padding: 0.375rem 0;
+}
+
+dd {
+  margin: 0;
+}
+
+.word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 0;
+}
+
+.word-list dt {
+  margin-bottom: 0.25rem;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.steps {
+  margin: 3rem 0 2.25rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.steps h2 {
+  margin: 0 0 0.75rem;
+}
+
+.steps ol {
+  margin: 0 0 1rem;
+  padding-left: 1.4em;
+}
+
+.steps li {
+  padding: 0.25rem 0;
+}
+
+.steps p {
+  margin: 0;
+}
+
+.fine-print {
+  color: var(--muted);
 }
