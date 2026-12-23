@@ -8,9 +8,13 @@
 
 ## Project Structure
 
-Nearly empty for now. Update this list as files are added.
+Update this list as files are added.
 
 - `CLAUDE.md`: this file, at the top level
+- `index.html`: the homepage, with one card per tool
+- `tools/<tool-name>/index.html`: each tool's own page (`tools/tool-1/` is a placeholder)
+- `css/style.css`: styling shared by every page, including both themes' colours
+- `js/theme.js`: the light/dark theme switch shared by every page
 
 ## Key Requirements
 
@@ -31,7 +35,11 @@ A web portal where beginners in stock options trading try out small web tools.
 
 ### Phase 1: portal + first tool
 
-- Build the homepage, the light/dark theme switch, and one tool: the **position size calculator**.
+- [x] **Done:** the portal, meaning the homepage, the light/dark theme switch, and opening and closing a tool, tested with a placeholder card ("Tool 1 — coming soon"). Styling is deliberately neutral until a visual design is chosen.
+- [ ] **To do:** the first tool, the **position size calculator**, replacing the placeholder.
+
+About the position size calculator:
+
 - **In:** account size, the percentage the visitor is willing to lose, and the option's premium (its price per share).
 - **Out:** how many contracts they can buy, and the total money at risk.
 - **Method:** risk limit = account size × percentage. One contract costs premium × 100 shares. Divide the limit by that cost and round down.
