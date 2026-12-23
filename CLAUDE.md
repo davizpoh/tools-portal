@@ -12,7 +12,8 @@ Update this list as files are added.
 
 - `CLAUDE.md`: this file, at the top level
 - `index.html`: the homepage, with one card per tool
-- `tools/<tool-name>/index.html`: each tool's own page (`tools/tool-1/` is a placeholder)
+- `tools/<tool-name>/index.html`: each tool's own page
+- `tools/position-size/`: the position size calculator; its calculation is in `calculator.js`
 - `css/style.css`: styling shared by every page, including both themes' colours
 - `js/theme.js`: the light/dark theme switch shared by every page
 
@@ -35,8 +36,8 @@ A web portal where beginners in stock options trading try out small web tools.
 
 ### Phase 1: portal + first tool
 
-- [x] **Done:** the portal, meaning the homepage, the light/dark theme switch, and opening and closing a tool, tested with a placeholder card ("Tool 1 — coming soon"). Styling is deliberately neutral until a visual design is chosen.
-- [ ] **To do:** the first tool, the **position size calculator**, replacing the placeholder.
+- [x] **Done:** the portal, meaning the homepage, the light/dark theme switch, and opening and closing a tool. Styling is deliberately neutral until a visual design is chosen.
+- [x] **Done:** the first tool, the **position size calculator**.
 
 About the position size calculator:
 

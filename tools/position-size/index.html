@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Position size calculator | Options Trading Tools</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="../../index.html">Options Trading Tools</a>
+    <button type="button" class="theme-toggle" data-theme-toggle>Switch to dark theme</button>
+  </header>
+
+  <main>
+    <p><a class="back-link" href="../../index.html">Back to all tools</a></p>
+    <h1>Position size calculator</h1>
+    <p>Find out how many option contracts you can buy without risking more than you choose. "Position size" just means how much you buy in one trade.</p>
+    <p><strong>For buying options only.</strong> Selling options can lose far more than this calculator shows.</p>
+    <noscript><p><strong>This calculator needs JavaScript, which is turned off in your browser.</strong></p></noscript>
+
+    <div class="calculator">
+      <form id="calculator-form" autocomplete="off" novalidate>
+        <h2>Your numbers</h2>
+
+        <div class="field">
+          <label for="account">Account size ($)</label>
+          <p class="hint" id="account-hint">The total money in your trading account. Example: 10,000</p>
+          <input type="text" inputmode="decimal" id="account" aria-describedby="account-hint account-error">
+          <p class="error" id="account-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="percent">Most you're willing to lose on this trade (%)</label>
+          <p class="hint" id="percent-hint">A share of your account. Example: 2 means 2%</p>
+          <input type="text" inputmode="decimal" id="percent" aria-describedby="percent-hint percent-error">
+          <p class="error" id="percent-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="premium">Option premium, per share ($)</label>
+          <p class="hint" id="premium-hint">The option's price as your broker quotes it. Example: 0.80</p>
+          <input type="text" inputmode="decimal" id="premium" aria-describedby="premium-hint premium-error">
+          <p class="error" id="premium-error" role="alert"></p>
+        </div>
+      </form>
+
+      <section aria-labelledby="result-heading">
+        <h2 id="result-heading">Your result</h2>
+        <div role="status">
+          <p class="main-result" id="main-result"></p>
+          <p id="result-note">Fill in all three numbers to see your result.</p>
+        </div>
+        <dl id="result-details" hidden>
+          <dt>Your risk limit</dt>
+          <dd id="risk-limit"></dd>
+          <dt>Cost of one contract</dt>
+          <dd id="contract-cost"></dd>
+          <dt>Total money at risk</dt>
+          <dd id="total-risk"></dd>
+        </dl>
+      </section>
+    </div>
+
+    <h2>What the words mean</h2>
+    <dl>
+      <dt>Option</dt>
+      <dd>A deal that gives its buyer the right, but not the duty, to buy or sell a stock at a set price until a set date. A <strong>call</strong> is the right to buy; a <strong>put</strong> is the right to sell.</dd>
+      <dt>Premium</dt>
+      <dd>The price you pay for an option. If the option ends up worthless, you lose all of it, so this calculator counts the full premium as your possible loss.</dd>
+      <dt>Contract</dt>
+      <dd>The unit options are bought in. A standard US contract covers 100 shares, but the premium is quoted for one share. That's why a $0.80 premium costs $80 per contract.</dd>
+    </dl>
+
+    <h2>How it's worked out</h2>
+    <ol>
+      <li>Risk limit = account size × the percentage you chose.</li>
+      <li>Cost of one contract = premium × 100 shares.</li>
+      <li>Contracts = risk limit ÷ cost of one contract, rounded down.</li>
+    </ol>
+    <p>Example: 2% of $10,000 is a $200 limit. At $80 per contract, that's 2 contracts, with $160 at risk.</p>
+
+    <h2>Good to know</h2>
+    <p>Broker fees aren't included, so your real cost may be slightly higher. This tool is educational and is not financial advice.</p>
+  </main>
+</body>
+</html>

@@ -5,6 +5,7 @@
   --surface: #f4f4f4;
   --text: #1f1f1f;
   --border: #767676;
+  --error: #b00020;
 }
 
 :root[data-theme="dark"] {
@@ -13,6 +14,7 @@
   --surface: #2a2a2a;
   --text: #eeeeee;
   --border: #8c8c8c;
+  --error: #ff9c9c;
 }
 
 * {
@@ -99,4 +101,59 @@ h2 {
 
 .tool-card:hover {
   border-color: var(--text);
+}
+
+/* Tool pages: inputs and results stack on phones, sit side by side when there's room. */
+.calculator {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0 2rem;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label,
+dt {
+  font-weight: bold;
+}
+
+.field p {
+  margin: 0.25rem 0;
+}
+
+.field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.field input[aria-invalid="true"] {
+  border-width: 2px;
+  border-color: var(--error);
+}
+
+.error {
+  color: var(--error);
+}
+
+.main-result {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+dd {
+  margin: 0 0 1rem;
+}
+
+.main-result,
+dd {
+  overflow-wrap: anywhere;
 }
